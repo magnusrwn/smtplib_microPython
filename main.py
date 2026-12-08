@@ -2,7 +2,7 @@ import socket
 import time
 import ssl
 import binascii
-
+import os
 
 class SMTPPPico:
 	def __init__(self, key_16:str, sender_email:str, name:str, port:int = 587, server:str = 'smtp.gmail.com'):
@@ -12,6 +12,7 @@ class SMTPPPico:
 		self.key_16:str=key_16
 		self.nl:str="\r\n"
 		self.name = name
+		self.hostname:str = "localhost"
 
 	def __encode_to_base_64(self, text:str):
 		return (binascii.b2a_base64(text.encode('utf-8'))).strip()
@@ -33,7 +34,7 @@ class SMTPPPico:
 		if reci[0][:1] != '2':
 			raise Exception('Err with establsihing smtp connection\nReturning')
 
-		msg = f"EHLO Magnuss-MacBook-Air.local{self.nl}"
+		msg = f"EHLO self.hostname{self.nl}"
 
 		sock.sendall(msg.encode("utf-8"))
 		reci = sock.recv(1024).decode().split(" ")
@@ -56,7 +57,7 @@ class SMTPPPico:
 
 		ssl_sock = context.wrap_socket(sock, server_hostname=self.server)
 
-		ssl_sock.sendall(f"EHLO Magnuss-MacBook-Air.local{self.nl}".encode('utf-8'))
+		ssl_sock.sendall(f"EHLO self.hostname{self.nl}".encode('utf-8'))
 		reci = ssl_sock.recv(1024)
 		print(f"SSL/TSL AUTH RECI: {reci}")
 		
