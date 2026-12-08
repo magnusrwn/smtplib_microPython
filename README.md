@@ -3,15 +3,15 @@
 
 Others exist but I wanted to hand-code this for "fun"
 
-Here are my terribel and short docs:
+Here are my terrible and short docs:
 
-  - This is an imported object. You calls its methods to send you email
+  - This is an imported object (for the user/dev to import). You call its methods to send you an email via SMTP.
   - This is just made for text emails, but it really isnt to hard to add/chage things to make it more than text...
 ## Object description
   - Name: 'SMTPPico'
   - Methods: `[[__init__], establish_socket, dd_tls_ssl, send_email, close_socket]`
   - The above methods are ran in that order... usually...
-  - Always close the socket
+  - !Always close the socketof the conenction via obkects methods
 
 ## Ipnuts in object definition
   - key_16:str, your google App Password
