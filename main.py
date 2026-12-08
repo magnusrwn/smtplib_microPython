@@ -2,7 +2,6 @@ import socket
 import time
 import ssl
 import binascii
-import os
 
 class SMTPPPico:
 	def __init__(self, key_16:str, sender_email:str, name:str, port:int = 587, server:str = 'smtp.gmail.com'):
